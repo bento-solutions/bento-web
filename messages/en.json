@@ -7,7 +7,14 @@
   },
   "nav": {
     "articles": "Articles",
-    "tryBento": "Book a demo",
+    "tryBento": "Book an audit",
+    "menu": "Menu",
+    "products": "Products",
+    "services": "Services",
+    "about": "About",
+    "founders": "Founders",
+    "blog": "Blog",
+    "contact": "Contact",
     "toggleTheme": "Change theme",
     "languages": "Other languages",
     "breadcrumb": "Breadcrumb",
@@ -61,7 +68,7 @@
   "cta": {
     "title": "Your customers, invoices and teams in one place.",
     "text": "Bento replaces scattered spreadsheets with a single system, built for Moroccan businesses.",
-    "button": "Book a demo",
+    "button": "Book an audit",
     "secondary": "See the products"
   },
   "footer": {

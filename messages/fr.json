@@ -7,7 +7,14 @@
   },
   "nav": {
     "articles": "Articles",
-    "tryBento": "Réserver une démo",
+    "tryBento": "Réserver un audit",
+    "menu": "Menu",
+    "products": "Produits",
+    "services": "Services",
+    "about": "À propos",
+    "founders": "Fondateurs",
+    "blog": "Blog",
+    "contact": "Contact",
     "toggleTheme": "Changer de thème",
     "languages": "Autres langues",
     "breadcrumb": "Fil d’Ariane",
@@ -61,7 +68,7 @@
   "cta": {
     "title": "Vos clients, vos factures et vos équipes au même endroit.",
     "text": "Bento remplace les tableurs éparpillés par un seul système, pensé pour les entreprises marocaines.",
-    "button": "Réserver une démo",
+    "button": "Réserver un audit",
     "secondary": "Découvrir les produits"
   },
   "footer": {

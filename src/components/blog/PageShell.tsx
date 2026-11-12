@@ -29,9 +29,23 @@ const LanguageLinks = ({ paths, locale, label }: { paths?: LocalePaths; locale: 
   )
 }
 
+/** The homepage's own address in each language, so the menu matches bento212.com exactly. */
+const HOME_PATH: Record<Locale, string> = { fr: '/', en: '/en', ar: '/ar' }
+const FOUNDERS_PATH: Record<Locale, string> = { fr: '/fondateurs', en: '/en/founders', ar: '/ar/founders' }
+
 const Header = async ({ locale, paths }: { locale: Locale; paths?: LocalePaths }) => {
   const t = await getTranslations({ locale, namespace: 'nav' })
   const tSite = await getTranslations({ locale, namespace: 'site' })
+  const home = HOME_PATH[locale]
+  const anchor = (id: string) => `${site.homeUrl}${home}#${id}`
+  const menu = [
+    { label: t('products'), href: anchor('products') },
+    { label: t('services'), href: anchor('services') },
+    { label: t('about'), href: anchor('about') },
+    { label: t('founders'), href: `${site.homeUrl}${FOUNDERS_PATH[locale]}` },
+    { label: t('blog'), href: localizedPath(locale, '/blog'), current: true },
+    { label: t('contact'), href: anchor('contact') },
+  ]
   return (
     <header className="site-header">
       <div className="container site-header__inner">
@@ -40,12 +54,33 @@ const Header = async ({ locale, paths }: { locale: Locale; paths?: LocalePaths }
           <span className="brand__name">Bento</span>
           <span className="brand__section">{tSite('brand')}</span>
         </Link>
+        <nav className="site-nav" aria-label={t('main')}>
+          {menu.map((item) => (
+            <a key={item.href} href={item.href} aria-current={item.current ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
         <div className="site-header__actions">
           <LanguageLinks paths={paths} locale={locale} label={t('languages')} />
           <ThemeToggle label={t('toggleTheme')} />
-          <a className="btn btn--primary btn--sm" href={`${site.homeUrl}/#book-a-demo`}>
+          <a className="btn btn--primary btn--sm" href={anchor('contact')}>
             {t('tryBento')}
           </a>
+          <details className="site-menu">
+            <summary className="icon-btn" aria-label={t('menu')} title={t('menu')}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </summary>
+            <nav className="site-menu__panel" aria-label={t('main')}>
+              {menu.map((item) => (
+                <a key={item.href} href={item.href} aria-current={item.current ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </details>
         </div>
       </div>
     </header>
@@ -54,6 +89,7 @@ const Header = async ({ locale, paths }: { locale: Locale; paths?: LocalePaths }
 
 const CtaBand = async ({ locale }: { locale: Locale }) => {
   const t = await getTranslations({ locale, namespace: 'cta' })
+  const home = `${site.homeUrl}${HOME_PATH[locale]}`
   return (
     <section className="cta-band">
       <div className="container cta-band__inner">
@@ -62,10 +98,10 @@ const CtaBand = async ({ locale }: { locale: Locale }) => {
           <p className="cta-band__text">{t('text')}</p>
         </div>
         <div className="cta-band__actions">
-          <a className="btn btn--on-accent" href={`${site.homeUrl}/#book-a-demo`}>
+          <a className="btn btn--on-accent" href={`${home}#contact`}>
             {t('button')} <ArrowIcon />
           </a>
-          <a className="btn btn--ghost-on-accent" href={`${site.homeUrl}/#products`}>
+          <a className="btn btn--ghost-on-accent" href={`${home}#products`}>
             {t('secondary')}
           </a>
         </div>
