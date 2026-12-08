@@ -2,7 +2,8 @@ name: Test, build and deploy bento-web
 
 # Branch-routed pipeline, like bento-crm:
 #   push to main -> production (bento212.com/blog, /srv/bento/apps/bento-web,     :<sha> + :latest)
-#   push to dev  -> dev        (dev.bento212.com,  /srv/bento/apps/bento-web-dev, :dev-<sha> + :dev)
+#   push to dev  -> test + build only (:dev-<sha> + :dev). No dev environment on the server: it
+#                  runs production only, so the deploy job is skipped off main.
 on:
   push:
     branches: [main, dev]
@@ -111,7 +112,8 @@ jobs:
   deploy:
     needs: [build, smoke]
     # Off until the server is prepared (see README). Set the repo variable DEPLOY_ENABLED to true.
-    if: vars.DEPLOY_ENABLED == 'true'
+    # Production only: pushes to dev never touch the server.
+    if: vars.DEPLOY_ENABLED == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
