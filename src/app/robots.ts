@@ -10,6 +10,8 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: { userAgent: '*', allow: '/', disallow: ['/admin', '/api', '/next'] },
-    sitemap: `${siteUrl()}/sitemap.xml`,
+    // The brochure app (bento212.com pages) serves its own sitemap; Traefik sends
+    // /robots.txt here, so this file lists both.
+    sitemap: [`${siteUrl()}/sitemap.xml`, `${siteUrl()}/sitemap-pages.xml`],
   }
 }

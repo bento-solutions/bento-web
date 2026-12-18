@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 
 import type { Locale, LocalePaths } from '@/domain/types'
 import { postReader, taxonomyReader } from '@/infrastructure/container'
-import { site, siteUrl } from '@/lib/site'
+import { siteUrl } from '@/lib/site'
 import { localizedPath } from '@/seo/hreflang'
 
 export const dynamic = 'force-dynamic'
@@ -31,8 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   )
 
   return [
-    // The homepage belongs to the brochure app, which has no sitemap of its own.
-    { url: site.homeUrl },
     ...entriesFor(indexPaths),
     ...categoryEntries.flat(),
     ...posts.flatMap((post) => entriesFor(post.paths, post.lastModified)),
