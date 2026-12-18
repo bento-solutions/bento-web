@@ -64,7 +64,10 @@ check "public /api hidden" 404 "$(code $PUB /api/users)"
 check "public /en/blog before translations" 404 "$(code $PUB /en/blog)"
 check "robots.txt" 200 "$(code $PUB /robots.txt)"
 check "sitemap.xml" 200 "$(code $PUB /sitemap.xml)"
-contains "sitemap uses the public origin" "https://$PUB" "$(req $PUB /sitemap.xml)"
+# The blog sitemap is empty until a post is published; robots.txt names both sitemaps
+# (this app's and the brochure's /sitemap-pages.xml) from the public origin.
+contains "robots.txt lists the blog sitemap on the public origin" "Sitemap: https://$PUB/sitemap.xml" "$(req $PUB /robots.txt)"
+contains "robots.txt lists the brochure page sitemap" "Sitemap: https://$PUB/sitemap-pages.xml" "$(req $PUB /robots.txt)"
 check "cms / redirects" 307 "$(code $CMS /)"
 # Relative, so the browser stays on whichever host it asked for.
 check "cms redirect stays on the cms host" "/admin" "$(req $CMS / -D - -o /dev/null | tr -d '\r' | awk 'tolower($1)=="location:"{print $2}')"
