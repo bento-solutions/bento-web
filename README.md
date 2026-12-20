@@ -19,7 +19,7 @@ npm run dev
 The blog is on http://localhost:3010/blog and the admin on http://localhost:3010/admin. The seed logins are in `.env`.
 `SEED_TRANSLATIONS=1 npm run seed` adds an English and Arabic version of one post, which turns on the language links and hreflang.
 
-**Launch articles:** `seed/content.ts` holds six articles, written with AI assistance. No accountant or lawyer has reviewed them. Five give practical advice. The sixth, on invoice requirements, makes tax claims and stays in review (`hold`) until an accountant signs off. `npm run seed` loads them locally: it wipes the blog first and refuses to run in production. `npm run publish:launch` loads them into production without deleting anything.
+**Launch articles:** `seed/content.ts` holds seven articles, written with AI assistance. No accountant or lawyer has reviewed them. Six give practical advice. The one on invoice requirements makes tax claims and stays in review (`hold`) until an accountant signs off. `npm run seed` loads them locally: it wipes the blog first and refuses to run in production. `npm run publish:launch` loads them into production without deleting anything.
 
 **A dev server quirk:** after some edits, the running dev server can throw `No intl context found` or `Cannot destructure property 'config'`. Restart it. Fresh servers and production builds do not have this.
 

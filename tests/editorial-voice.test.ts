@@ -28,8 +28,11 @@ describe.each(samplePosts.map((post) => [post.key, post] as const))('editorial v
 
   it('links to at least two other live articles', () => {
     const urls = nodes.filter((node) => node.type === 'link').map((node) => String(node.fields?.url))
-    expect(new Set(urls).size).toBeGreaterThanOrEqual(2)
-    for (const url of urls) {
+    const articles = urls.filter((url) => url.startsWith('/'))
+    expect(new Set(articles).size).toBeGreaterThanOrEqual(2)
+    // Anything else is a source or a page of bento212.com, with its full address.
+    for (const url of urls) if (!articles.includes(url)) expect(url).toMatch(/^https:\/\//)
+    for (const url of articles) {
       expect(live).toContain(url)
       expect(url).not.toBe(`/blog/${slugify(post.title)}`)
     }

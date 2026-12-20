@@ -357,6 +357,100 @@ export const samplePosts = [
       }),
     ),
   },
+  {
+    key: 'odoo',
+    author: 'achraf',
+    category: 'pilotage',
+    cover: 'odoo',
+    publishedAt: '2026-12-20T09:00:00.000Z',
+    title: 'Odoo Community ou Enterprise : ce que ça change au Maroc',
+    excerpt:
+      'Community est gratuit, Enterprise se paie par utilisateur. La différence se joue sur la comptabilité, les mises à jour et la personne qui s’en occupe.',
+    metaDescription:
+      'Odoo Community ou Enterprise ? Comptabilité, paie, WhatsApp, prix au Maroc et mises à jour : ce que chaque édition couvre, et les questions à poser.',
+    targetKeyword: 'odoo community ou enterprise',
+    body: doc(
+      p('Vous regardez Odoo pour votre entreprise. Community est gratuit, Enterprise est payant, et les deux se ressemblent à l’écran. Puis votre comptable demande où se fait le rapprochement bancaire.'),
+      p('La réponse courte : Community suffit si votre comptabilité se fait ailleurs et si quelqu’un s’occupe du serveur. Enterprise se justifie quand vous voulez la comptabilité dans le même outil, sans gérer vous-même les changements de version.'),
+      h2('Odoo Community ou Enterprise : ce que chacun couvre'),
+      p('Partez de ce que votre équipe fait chaque semaine, pas de la liste des modules.'),
+      table([
+        ['Votre besoin', 'Community', 'Enterprise'],
+        ['Devis, ventes, achats, stock', 'Oui', 'Oui'],
+        ['Factures et paiements', 'Oui', 'Oui'],
+        ['Comptabilité complète, rapprochement bancaire', 'Non, sauf modules tiers', 'Oui'],
+        ['Paie', 'Non, sauf modules tiers', 'Oui, à vérifier pour le Maroc'],
+        ['Application WhatsApp d’Odoo', 'Non', 'Oui'],
+        ['Application mobile', 'Non, navigateur seulement', 'Oui'],
+        ['Support d’Odoo et changements de version', 'Non', 'Oui'],
+      ]),
+      p('Ce tableau reprend le [comparatif publié par Odoo](https://www.odoo.com/page/editions), lu le 20 décembre 2026. Les modules tiers sont notre ajout. Le plan comptable marocain et les taxes, eux, sont fournis dès Community.'),
+      h2('Les modules gratuits remplacent-ils la comptabilité d’Enterprise ?'),
+      p('En partie. Une association, l’OCA (Odoo Community Association), publie des modules gratuits pour le [rapprochement bancaire](https://github.com/OCA/account-reconcile), les [états financiers](https://github.com/OCA/account-financial-reporting) et une [base de paie](https://github.com/OCA/payroll).'),
+      p('Vérifiez la version avant de compter dessus. Au 20 décembre 2026, nous les avons trouvés pour Odoo 19, mais pas encore pour Odoo 20.'),
+      p('Pour le Maroc, il reste un vide : le [dépôt marocain de l’OCA](https://github.com/OCA/l10n-morocco) ne contient aucun module pour les versions 16 à 20. Les règles de paie (CNSS, AMO, IR) seraient donc à paramétrer ou à développer, puis à tenir à jour.'),
+      h2('Combien coûte chaque édition pour dix personnes'),
+      table([
+        ['Édition', 'Première année', 'Chaque année suivante'],
+        ['Community', '0 $ de licence', '0 $ de licence'],
+        ['Enterprise, formule Standard', '870 $', '1 074 $'],
+        ['Enterprise, formule Personnalisé', '1 608 $', '1 968 $'],
+      ]),
+      p('Le calcul part des [prix affichés pour le Maroc](https://www.odoo.com/fr_FR/pricing) le 20 décembre 2026, en paiement annuel, hors taxes et hors mise en place. La formule Personnalisé est nécessaire pour l’API, Odoo Studio, la gestion de plusieurs sociétés ou l’installation sur votre propre serveur.'),
+      p('Avec Community, ajoutez le serveur, les sauvegardes et le temps de la personne qui les suit. Si personne n’en est chargé, la dépense arrive plus tard, le jour d’une panne.'),
+      h2('Demandez qui fera les changements de version'),
+      p('Odoo prend en charge chaque version majeure [pendant trois ans](https://www.odoo.com/documentation/master/administration/upgrade.html). Avec Enterprise, la mise à niveau de la base est comprise. Sur Odoo Online, elle est même obligatoire tous les deux ans.'),
+      p('Avec Community, c’est à vous de l’organiser. Un projet libre, [OpenUpgrade](https://github.com/OCA/OpenUpgrade), fait une partie du travail, mais il faut quelqu’un pour le lancer, tester et corriger.'),
+      block('callout', {
+        kind: 'tip',
+        text: 'Dans les deux éditions, un module développé pour vous doit être adapté à chaque nouvelle version. Moins vous en avez, plus le passage est simple.',
+      }),
+      h2('Peut-on commencer par Community et changer ensuite ?'),
+      p('Oui. Odoo [décrit le passage](https://www.odoo.com/documentation/master/administration/on_premise/community_to_enterprise.html) : on sauvegarde la base, on installe Enterprise, puis on saisit le code d’abonnement. Ne le faites pas en même temps qu’un changement de version, car le service de mise à niveau d’Odoo ne couvre pas le changement d’édition.'),
+      p('Si vous avez ajouté des modules tiers pour la comptabilité, prévoyez du temps : il faudra décider lesquels garder, et vérifier les soldes avant et après.'),
+      h2('Cinq questions à envoyer avant de signer'),
+      p('Copiez cette liste et envoyez-la à chaque prestataire, nous compris.'),
+      ol([
+        'Quelle édition et quelle version d’Odoo proposez-vous, et pourquoi ?',
+        'Quels modules ne viennent pas d’Odoo, et qui les maintient ?',
+        'Pouvez-vous nous montrer un rapprochement bancaire et un état de TVA avec nos propres chiffres ?',
+        'Qui s’occupe des sauvegardes et des changements de version, et à quel prix chaque année ?',
+        'Où sont hébergées nos données, et comment les récupère-t-on si nous partons ?',
+      ]),
+      h2('Ce que ce choix ne règle pas'),
+      p('Le décret sur la facture électronique n’était pas publié au 20 décembre 2026 : personne ne peut vous garantir qu’une édition sera conforme. Nous n’avons pas pu vérifier non plus ce que la paie d’Enterprise couvre pour le Maroc. Demandez à voir un de vos bulletins refait dans l’outil.'),
+      p('Pour les prix détaillés et l’hébergement, voyez [notre page sur Odoo au Maroc](https://bento212.com/integrateur-odoo-maroc). Si vous suivez encore vos clients dans Excel, commencez par [tableur ou CRM](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer). Et pour savoir quels chiffres attendre de l’outil, prenez [les cinq chiffres du lundi](/blog/les-cinq-chiffres-a-regarder-chaque-lundi-matin).'),
+      block('callout', {
+        kind: 'note',
+        text: 'Bento est indépendant d’Odoo et ne vend pas ses licences. Nous avons aussi notre propre ERP : gardez-le en tête en lisant nos conseils.',
+      }),
+      block('faq', {
+        items: [
+          {
+            id: '293a4b5c6d7e8f90a1b2c3d4',
+            question: 'Odoo Community est-il vraiment gratuit ?',
+            answer: 'La licence, oui. Le serveur, les sauvegardes, la mise en place et les changements de version restent à payer ou à faire vous-même.',
+          },
+          {
+            id: '3a4b5c6d7e8f90a1b2c3d4e5',
+            question: 'Peut-on tenir une comptabilité marocaine avec Odoo Community ?',
+            answer: 'En partie. Le plan comptable marocain est fourni, mais le rapprochement bancaire et les états financiers demandent des modules tiers. Voyez avec votre expert-comptable si le résultat lui convient avant de commencer.',
+          },
+          {
+            id: '4b5c6d7e8f90a1b2c3d4e5f6',
+            question: 'Peut-on relier WhatsApp à Odoo Community ?',
+            answer: 'Pas avec l’application WhatsApp d’Odoo, réservée à Enterprise. Elle demande aussi un compte WhatsApp Business Platform, l’API de Meta.',
+          },
+        ],
+      }),
+      block('cta', {
+        product: 'bento212',
+        title: 'Vous hésitez entre les deux éditions ?',
+        text: 'On regarde comment vous travaillez, puis on vous dit laquelle suffit. Le diagnostic est gratuit.',
+        buttonLabel: 'Demander un diagnostic',
+      }),
+    ),
+  },
 ]
 
 /** Who signs. Achraf: technology and AI. Youness: finance, processes and everything else. Copy from bento212.com.
@@ -440,4 +534,5 @@ export const sampleCovers = [
   { key: 'pilotage', file: 'pilotage.mp4', poster: 'pilotage-poster.png', alt: 'Cinq indicateurs de gestion présentés comme les lignes d’un registre.', altEn: 'Five business figures shown like the rows of a ledger.', altAr: 'خمسة مؤشرات تسيير معروضة كأسطر في سجل.' },
   { key: 'cabinet', file: 'cabinet.png', alt: 'Un planning hebdomadaire de cabinet, avec des créneaux pleins, libres et annulés.', altEn: 'A weekly clinic schedule with full, free and cancelled slots.', altAr: 'جدول أسبوعي لعيادة، فيه مواعيد ممتلئة وفارغة وملغاة.' },
   { key: 'contacts', file: 'contacts.png', alt: 'Une liste de conversations clients bien rangée.', altEn: 'A tidy list of customer conversations.', altAr: 'قائمة مرتبة لمحادثات الزبناء.' },
+  { key: 'odoo', file: 'odoo.png', alt: 'Deux listes de besoins côte à côte : Community en couvre une partie, Enterprise les couvre tous.', altEn: 'Two lists of needs side by side: Community covers some of them, Enterprise covers all of them.', altAr: 'قائمتان من الاحتياجات جنبًا إلى جنب: Community تغطي جزءًا منها، وEnterprise تغطيها كلها.' },
 ] as const
