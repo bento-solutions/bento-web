@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 
+import { Analytics } from '@/components/blog/Analytics'
 import { themeScript } from '@/components/blog/ThemeToggle'
 import { routing } from '@/i18n/routing'
 import { site, siteUrl } from '@/lib/site'
@@ -72,6 +73,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         <NextIntlClientProvider locale={locale} messages={null}>
           {children}
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   )

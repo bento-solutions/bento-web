@@ -14,6 +14,8 @@ services:
       SITE_URL: https://bento212.com
       CMS_HOST: cms.bento212.com
       CMS_URL: https://cms.bento212.com
+      # Same GA4 property as the brochure (ADS.ga4Id in its server.js). Not a secret.
+      GA4_ID: G-NJBFQK98GM
       DATABASE_URL: postgres://bento_web:${POSTGRES_PASSWORD}@postgres:5432/bento_web
     depends_on:
       postgres:

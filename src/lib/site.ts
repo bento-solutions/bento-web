@@ -4,7 +4,13 @@ export const site = {
   company: 'Bento Solutions SARL',
   city: 'Casablanca',
   homeUrl: 'https://bento212.com',
-  email: 'hello@bentosolutions.ma',
+  email: 'contact@bento212.com',
+  /** The privacy policy of bento212.com covers the blog: one data controller, one analytics property. */
+  privacyUrls: {
+    fr: 'https://bento212.com/politique-de-confidentialite',
+    en: 'https://bento212.com/en/privacy-policy',
+    ar: 'https://bento212.com/ar/privacy-policy',
+  },
   logoPath: '/blog/icon.svg',
 } as const
 

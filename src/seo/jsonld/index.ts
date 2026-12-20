@@ -3,9 +3,13 @@ import { extractFaq } from '../../lib/lexical'
 import { site, siteUrl } from '../../lib/site'
 import { localizedPath } from '../hreflang'
 
+/** The company as bento212.com's own pages declare it, so both describe one entity. */
+const organizationId = `${site.homeUrl}/#org`
+
 export const organizationJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': organizationId,
   name: site.company,
   url: site.homeUrl,
   logo: `${siteUrl()}${site.logoPath}`,
@@ -42,6 +46,7 @@ export const articleJsonLd = (post: PostDetail, locale: Locale) => ({
   author: post.authors.map((author) => personOf(author, locale)),
   publisher: {
     '@type': 'Organization',
+    '@id': organizationId,
     name: site.company,
     logo: { '@type': 'ImageObject', url: `${siteUrl()}${site.logoPath}` },
   },

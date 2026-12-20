@@ -5,6 +5,48 @@ import { slugify } from '@/lib/slugify'
 import { typesetFrench } from '@/lib/typography'
 import { hreflangLinks, localizedPath } from '@/seo/hreflang'
 
+import { analyticsScript } from '@/components/blog/Analytics'
+
+describe('analytics', () => {
+  const run = (hostname: string) => {
+    const store = new Map<string, string>()
+    const added: { src?: string }[] = []
+    const location = { hostname, host: hostname, pathname: '/blog/x', search: '?utm_source=li' }
+    const document = {
+      referrer: 'https://www.google.com/',
+      createElement: () => ({}),
+      head: { appendChild: (node: { src?: string }) => added.push(node) },
+    }
+    const sessionStorage = {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+    }
+    const window: Record<string, unknown> = {}
+    const body = `with(window){${analyticsScript('G-TEST1', 'bento212.com')}}`
+    new Function('window', 'location', 'document', 'sessionStorage', body)(
+      new Proxy(window, { has: (target, key) => key in target || key === 'dataLayer' || key === 'gtag' }),
+      location,
+      document,
+      sessionStorage,
+    )
+    return { added, attribution: store.get('bento_attr') }
+  }
+
+  it('loads the tag and records where the visit started, on the public site', () => {
+    const { added, attribution } = run('bento212.com')
+    expect(added[0].src).toBe('https://www.googletagmanager.com/gtag/js?id=G-TEST1')
+    expect(JSON.parse(attribution as string)).toEqual({
+      landing: '/blog/x?utm_source=li',
+      referrer: 'https://www.google.com/',
+      utm_source: 'li',
+    })
+  })
+
+  it('does nothing on the CMS host', () => {
+    expect(run('cms.bento212.com')).toEqual({ added: [], attribution: undefined })
+  })
+})
+
 describe('hreflang', () => {
   it('stays silent for a page that exists in one language', () => {
     expect(hreflangLinks({ fr: '/blog/x' }, 'https://bento212.com')).toBeUndefined()

@@ -158,6 +158,9 @@ const Footer = async ({ locale }: { locale: Locale }) => {
                 <a href={`mailto:${site.email}`}>{t('contact')}</a>
               </li>
               <li>
+                <a href={site.privacyUrls[locale]}>{t('privacy')}</a>
+              </li>
+              <li>
                 <a href={localizedPath(locale, '/blog/rss.xml')}>{t('rss')}</a>
               </li>
             </ul>
