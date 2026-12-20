@@ -13,7 +13,9 @@ chmod 700 "$DEST"
 
 # Written under a temporary name, so a failed run never looks like a good backup.
 docker exec bento-web-postgres pg_dump -U bento_web -Fc bento_web >"$DEST/db-$STAMP.dump.tmp"
-docker run --rm -v bento-web_bento-web-media:/media:ro alpine:3 tar -czf - -C /media . >"$DEST/media-$STAMP.tgz.tmp"
+# Mounted where the image has no directory of its own: Docker fills an empty volume with whatever the
+# image holds at that path, owner included, and alpine has a root-owned /media.
+docker run --rm -v bento-web_bento-web-media:/backup-source:ro alpine:3 tar -czf - -C /backup-source . >"$DEST/media-$STAMP.tgz.tmp"
 
 [ -s "$DEST/db-$STAMP.dump.tmp" ] || { echo "ERROR: empty database dump" >&2; exit 1; }
 [ -s "$DEST/media-$STAMP.tgz.tmp" ] || { echo "ERROR: empty media archive" >&2; exit 1; }
