@@ -8,11 +8,12 @@ export const site = {
   logoPath: '/blog/icon.svg',
 } as const
 
+// Readers are sent to the page that explains the product, never to an app's sign-in screen.
 export const products = {
-  bento212: { name: 'Bento212', url: 'https://lp.crmbento.com' },
-  crm: { name: 'CRM Bento', url: 'https://crmbento.com' },
-  core: { name: 'BentoCore ERP', url: 'https://core.crmbento.com' },
-  orthoflow: { name: 'OrthoFlow', url: 'https://ortho.crmbento.com' },
+  bento212: { name: 'Bento212', url: 'https://bento212.com' },
+  crm: { name: 'CRM Bento', url: 'https://bento212.com/products/CRMBento' },
+  core: { name: 'BentoCore ERP', url: 'https://bento212.com/products/ERPBento' },
+  orthoflow: { name: 'OrthoFlow', url: 'https://bento212.com/logiciel-cabinet-dentaire-maroc' },
 } as const
 
 export type ProductKey = keyof typeof products
