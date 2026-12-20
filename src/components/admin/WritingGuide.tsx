@@ -8,6 +8,11 @@ export const WritingGuide = () => (
         les premières lignes.
       </li>
       <li>
+        <strong>Une seule voix, deux signatures.</strong> Achraf signe la technologie et l’IA ; Youness signe la finance,
+        les processus et le reste. Le ton reste le même : calme, concret, « vous » pour le lecteur, « on » pour Bento,
+        sans point d’exclamation. La personne qui signe relit avant publication.
+      </li>
+      <li>
         <strong>Des phrases courtes, du concret.</strong> Un exemple réel, un chiffre vérifié ou une capture de Bento
         vaut mieux que trois paragraphes généraux.
       </li>
