@@ -9,7 +9,7 @@ import { fileURLToPath } from 'url'
 
 import { slugify } from '../src/lib/slugify'
 import config from '../src/payload.config'
-import { sampleCategories, sampleCovers, samplePosts, sampleTranslations } from '../seed/content'
+import { sampleAuthors, sampleCategories, sampleCovers, samplePosts, sampleTranslations } from '../seed/content'
 
 const assets = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../seed/assets')
 const context = { disableRevalidate: true }
@@ -100,17 +100,16 @@ const run = async () => {
 
   const covers = await seedCovers(payload)
   const categories = await seedCategories(payload)
-  const author = await payload.create({
-    collection: 'authors',
-    locale: 'fr',
-    data: {
-      name: 'La rédaction Bento',
-      slug: slugify('La rédaction Bento'),
-      jobTitle: 'Bento Solutions, Casablanca',
-      bio: 'Nous aidons les entreprises marocaines à remplacer leurs tableurs par un seul système. Ce carnet rassemble ce que nous apprenons sur le terrain.',
-    } as never,
-    context,
-  })
+  const authors: Record<string, number> = {}
+  for (const person of sampleAuthors) {
+    const author = await payload.create({
+      collection: 'authors',
+      locale: 'fr',
+      data: { name: person.name, slug: slugify(person.name), jobTitle: person.jobTitle, bio: person.bio } as never,
+      context,
+    })
+    authors[person.key] = author.id
+  }
 
   const ids: Record<string, number> = {}
   for (const post of samplePosts) {
@@ -127,7 +126,7 @@ const run = async () => {
         hero: covers[post.cover],
         body: post.body as never,
         category: categories[post.category],
-        authors: [author.id],
+        authors: [authors[post.author]],
         publishedAt: post.publishedAt,
         featured: 'featured' in post ? post.featured : false,
         targetKeyword: post.targetKeyword,

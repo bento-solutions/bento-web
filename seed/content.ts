@@ -10,6 +10,7 @@ const { p, h2, ul, ol, quote, table, block, doc } = builders()
 export const samplePosts = [
   {
     key: 'whatsapp',
+    author: 'youness',
     category: 'marketing',
     cover: 'contacts',
     publishedAt: '2026-09-22T09:00:00.000Z',
@@ -20,28 +21,45 @@ export const samplePosts = [
       'Comment utiliser WhatsApp Business avec vos clients au Maroc : consentement, fréquence, messages utiles et erreurs à éviter.',
     targetKeyword: 'whatsapp business maroc',
     body: doc(
-      p('Au Maroc, WhatsApp est souvent le premier réflexe : on y demande un devis, un horaire, une adresse. Pour une petite entreprise, c’est le canal le plus direct qui existe. C’est aussi celui où une mauvaise habitude se paie le plus vite, car un client agacé bloque le numéro en deux secondes.'),
+      p('Au Maroc, beaucoup de clients passent d’abord par WhatsApp : pour un devis, un horaire, une adresse. Pour une petite entreprise, c’est direct et pratique. Mais un client agacé bloque le numéro en deux secondes, et personne ne vous prévient.'),
+      p('Pour garder ce canal ouvert, trois points sont à régler : la permission, la fréquence et l’organisation des réponses.'),
       h2('Demandez la permission avant le premier message'),
-      p('Un client qui vous a donné son numéro pour une livraison n’a pas accepté de recevoir vos promotions. Demandez-lui, simplement, et gardez une trace de sa réponse.'),
+      p('Un client qui vous a donné son numéro pour une livraison n’a pas accepté de recevoir vos promotions. Demandez-lui simplement :'),
       quote('« Souhaitez-vous recevoir nos offres sur WhatsApp, une à deux fois par mois ? Vous pourrez arrêter à tout moment. »'),
+      p('Gardez une trace de sa réponse. Une ligne dans votre fichier clients suffit : la date, et ce qu’il a accepté.'),
       block('callout', {
         kind: 'note',
         text: 'Au Maroc, la loi 09-08 encadre l’usage des données personnelles et la CNDP veille à son application. Faites vérifier votre pratique par votre conseil si vous envoyez des messages à grande échelle.',
       }),
       h2('Envoyez moins, mais envoyez utile'),
-      p('Un bon message aide le client à faire quelque chose. Il ne cherche pas seulement à exister dans sa liste de conversations.'),
+      p('Avant chaque envoi, posez-vous une question : ce message aide-t-il le client à faire quelque chose ? Si la réponse est non, ne l’envoyez pas.'),
       ul([
         '**Utile :** « Votre commande est prête, nous fermons à 19 h. »',
         '**Utile :** « Votre rendez-vous est demain à 10 h. Répondez 1 pour confirmer. »',
         '**Inutile :** « Bonjour ! Découvrez toutes nos offres incroyables !!! »',
       ]),
       h2('Organisez les réponses avant d’avoir un problème'),
-      p('Tant qu’une seule personne répond depuis son téléphone, tout va bien. Dès que deux collègues partagent le numéro, les messages se perdent. Trois habitudes règlent l’essentiel :'),
+      p('Tant qu’une seule personne répond depuis son téléphone, cela fonctionne. Dès que deux collègues partagent le numéro, des messages se perdent et le client répète sa demande. Trois habitudes règlent l’essentiel :'),
       ol([
         'Des réponses enregistrées pour les questions qui reviennent : horaires, adresse, tarifs.',
         'Une personne responsable de chaque conversation, pour que le client n’ait pas à se répéter.',
-        'Un message d’absence honnête, avec l’heure à laquelle vous répondrez.',
+        'Un message d’absence clair, avec l’heure à laquelle vous répondrez.',
       ]),
+      p('Cette organisation tient avec un téléphone et un peu de discipline. Elle ne suffit plus quand l’équipe grandit : la question devient alors [à quel moment quitter le tableur](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer). Et si vos messages servent surtout à réclamer un règlement, commencez par [la méthode en trois messages](/blog/relancer-un-impaye-sans-facher-le-client-la-methode-en-trois-messages).'),
+      block('faq', {
+        items: [
+          {
+            id: 'e5f60718293a4b5c6d7e8f90',
+            question: 'À quelle fréquence écrire à ses clients sur WhatsApp ?',
+            answer: 'Pour des offres, une à deux fois par mois, si le client a accepté. Les messages liés à une commande ou à un rendez-vous partent quand ils sont utiles.',
+          },
+          {
+            id: 'f60718293a4b5c6d7e8f90a1',
+            question: 'À partir de quand faut-il un outil relié à WhatsApp ?',
+            answer: 'Quand plusieurs personnes répondent aux mêmes clients, ou quand vous cherchez un ancien échange sans le retrouver. Avant cela, l’application et de bonnes habitudes suffisent.',
+          },
+        ],
+      }),
       block('cta', {
         product: 'crm',
         title: 'Vos conversations WhatsApp, reliées à vos clients',
@@ -52,6 +70,7 @@ export const samplePosts = [
   },
   {
     key: 'cabinet',
+    author: 'youness',
     category: 'sante',
     cover: 'cabinet',
     publishedAt: '2026-10-06T09:00:00.000Z',
@@ -62,23 +81,39 @@ export const samplePosts = [
       'Quatre habitudes simples pour réduire les rendez-vous manqués dans un cabinet dentaire ou d’orthodontie : rappels, confirmation et liste d’attente.',
     targetKeyword: 'rendez-vous manqués cabinet dentaire',
     body: doc(
-      p('Un patient qui ne vient pas, c’est un créneau payé deux fois : le temps de l’équipe est perdu, et un autre patient aurait pu en profiter. La plupart des absences ne viennent pas d’un manque de sérieux, mais d’un oubli ou d’un empêchement que personne n’a eu le temps de signaler.'),
+      p('Un patient ne vient pas. Le fauteuil reste vide, l’équipe attend, et un autre patient aurait pu prendre le créneau. Souvent, il s’agit d’un oubli, ou d’un empêchement que personne n’a eu le temps de signaler.'),
+      p('Quatre habitudes réduisent ces absences : rappeler au bon moment, rendre l’annulation facile, tenir une liste d’attente et regarder les chiffres une fois par mois.'),
       h2('Rappelez au bon moment, sur le bon canal'),
-      p('Un rappel la veille sur WhatsApp arrive même quand personne ne peut décrocher, et le patient le retrouve au moment où il en a besoin. Pour un long traitement, ajoutez un rappel quelques jours avant.'),
+      p('Un rappel la veille sur WhatsApp arrive même quand personne ne peut décrocher, et le patient le retrouve au moment où il en a besoin. Pour un long traitement, ajoutez un rappel quelques jours avant. Les règles sont les mêmes que pour [tout message envoyé à un client](/blog/whatsapp-business-garder-le-contact-sans-facher-vos-clients) : la permission d’abord, et seulement des messages utiles.'),
       block('callout', {
         kind: 'note',
         text: 'Gardez le message neutre : le jour et l’heure, pas le motif du soin. Au Maroc, la loi 09-08 classe les données de santé parmi les données sensibles. En cas de doute sur vos pratiques, demandez conseil.',
       }),
       h2('Rendez l’annulation facile'),
-      p('Cela semble contre-intuitif. Pourtant, un patient qui peut annuler d’un simple message le fait à temps, et le créneau peut encore servir.'),
+      p('Un patient qui peut annuler d’un simple message le fait plus tôt, et le créneau peut encore servir.'),
       block('callout', {
         kind: 'tip',
         text: 'Terminez le rappel par une consigne claire : « Répondez 1 pour confirmer, 2 pour déplacer. » Votre accueil voit immédiatement où en est la journée.',
       }),
       h2('Gardez une liste d’attente'),
-      p('Notez les patients qui préféreraient venir plus tôt. Quand un créneau se libère, votre accueil sait tout de suite qui appeler, sans chercher.'),
+      p('Notez les patients qui préféreraient venir plus tôt. Quand un créneau se libère, votre accueil sait tout de suite qui appeler.'),
       h2('Regardez les chiffres une fois par mois'),
-      p('Comptez les absences par jour et par type de soin. Les causes sautent souvent aux yeux : un créneau trop matinal, un traitement long où la motivation baisse, un rappel qui n’est pas parti.'),
+      p('Comptez les absences par jour et par type de soin. Vous verrez peut-être un créneau trop matinal, un traitement long où la motivation baisse, ou un rappel qui n’est pas parti.'),
+      p('Ces habitudes ne feront pas disparaître toutes les absences. Elles vous disent lesquelles on peut éviter. Le même réflexe vaut pour le reste du cabinet : voyez [les cinq chiffres à regarder chaque lundi](/blog/les-cinq-chiffres-a-regarder-chaque-lundi-matin).'),
+      block('faq', {
+        items: [
+          {
+            id: '0718293a4b5c6d7e8f90a1b2',
+            question: 'Quand envoyer le rappel d’un rendez-vous ?',
+            answer: 'La veille. Pour un long traitement, ajoutez un premier rappel quelques jours avant, pour laisser le temps de déplacer le rendez-vous.',
+          },
+          {
+            id: '18293a4b5c6d7e8f90a1b2c3',
+            question: 'Que peut-on écrire dans un rappel envoyé sur WhatsApp ?',
+            answer: 'Le nom du cabinet, le jour et l’heure. Laissez de côté le motif du soin et toute information médicale.',
+          },
+        ],
+      }),
       block('cta', {
         product: 'orthoflow',
         title: 'Un CRM conçu pour les cabinets',
@@ -89,6 +124,7 @@ export const samplePosts = [
   },
   {
     key: 'relance',
+    author: 'youness',
     category: 'tresorerie',
     cover: 'relance',
     publishedAt: '2026-10-14T09:00:00.000Z',
@@ -99,12 +135,13 @@ export const samplePosts = [
       'Une méthode simple en trois messages pour relancer une facture impayée au Maroc sans abîmer la relation avec votre client. Modèles inclus.',
     targetKeyword: 'relancer facture impayée',
     body: doc(
-      p('Personne n’aime réclamer son argent. Alors on attend, on se dit que le client va bien finir par payer, et la trésorerie en souffre. Pourtant, une relance bien écrite n’a rien d’agressif : c’est un service rendu à quelqu’un qui a simplement oublié.'),
+      p('Personne n’aime réclamer son argent. Alors on attend, on se dit que le client va bien finir par payer, et la trésorerie en souffre.'),
+      p('Le plus simple est de ne plus décider au cas par cas. Trois messages écrits à l’avance, envoyés à des dates fixes : vous n’avez plus à chercher vos mots, et le client sait à quoi s’attendre.'),
       h2('Premier message : le rappel amical'),
-      p('À envoyer un ou deux jours après l’échéance. Partez du principe qu’il s’agit d’un oubli, parce que c’est le plus souvent le cas.'),
-      quote('« Bonjour Karim, petit rappel pour la facture F-0142 de 12 480 MAD, arrivée à échéance lundi. Dites-moi si vous avez besoin d’un nouvel exemplaire. Bonne journée ! »'),
+      p('À envoyer un ou deux jours après l’échéance. Partez du principe qu’il s’agit d’un oubli, parce que c’est souvent le cas.'),
+      quote('« Bonjour Karim, petit rappel pour la facture F-0142 de 12 480 MAD, arrivée à échéance lundi. Dites-moi si vous avez besoin d’un nouvel exemplaire. Bonne journée. »'),
       h2('Deuxième message : la question directe'),
-      p('Une semaine plus tard, sans réponse. Demandez une date, pas une explication.'),
+      p('Une semaine plus tard, sans réponse. Demandez une date plutôt qu’une explication.'),
       quote('« Bonjour Karim, la facture F-0142 reste ouverte de notre côté. Pouvez-vous me donner une date de règlement pour que je l’indique à notre comptabilité ? »'),
       h2('Troisième message : le cadre'),
       p('Après deux semaines ou plus. Restez courtois, mais précisez ce qui se passera ensuite. Proposez aussi une sortie, comme un paiement en deux fois.'),
@@ -119,6 +156,7 @@ export const samplePosts = [
         'Envoyez la facture le jour même de la livraison, pas à la fin du mois.',
         'Pour une grosse commande, demandez un acompte.',
       ]),
+      p('Cette méthode ne règle pas tout : si le client conteste la facture ou ne répond plus du tout, parlez-en à votre conseil. Pour les autres cas, l’important est de suivre le total chaque semaine, avec [les cinq chiffres du lundi](/blog/les-cinq-chiffres-a-regarder-chaque-lundi-matin). Et si vos relances vivent dans un fichier que personne ne met à jour, voyez [à quel moment quitter le tableur](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer).'),
       block('faq', {
         items: [
           {
@@ -143,6 +181,7 @@ export const samplePosts = [
   },
   {
     key: 'facture',
+    author: 'youness',
     // Tax content. It waits in the review queue until an accountant has checked it.
     hold: true,
     reviewNotes:
@@ -157,7 +196,8 @@ export const samplePosts = [
       'Les mentions à faire figurer sur une facture au Maroc : ICE, identifiant fiscal, numérotation, TVA et mode de paiement. La liste à vérifier.',
     targetKeyword: 'mentions obligatoires facture maroc',
     body: doc(
-      p('Une facture incomplète, c’est un client qui la renvoie, un paiement qui prend du retard et parfois un problème lors d’un contrôle. La bonne nouvelle : une fois votre modèle correct, vous n’y pensez plus jamais.'),
+      p('Une facture incomplète, c’est un client qui la renvoie, un paiement qui prend du retard et parfois un problème lors d’un contrôle.'),
+      p('Le plus simple est de vérifier votre modèle une fois, avec votre comptable, puis de ne plus y toucher. Voici la liste à passer en revue.'),
       block('callout', {
         kind: 'warning',
         text: 'Cette liste est un aide-mémoire, pas un avis juridique ou fiscal. Les règles évoluent : faites valider votre modèle par votre comptable.',
@@ -179,9 +219,9 @@ export const samplePosts = [
         ['Paiement', 'Virement, 30 jours', 'Mode ou échéance oubliés'],
       ]),
       h2('Numérotez sans jamais revenir en arrière'),
-      p('Les factures doivent se suivre, sans trou. Si une facture est erronée, ne la supprimez pas : établissez un avoir. C’est l’erreur classique des fichiers Excel copiés d’un mois sur l’autre.'),
+      p('Les factures doivent se suivre, sans trou. Si une facture est erronée, ne la supprimez pas : établissez un avoir. L’erreur est fréquente avec les fichiers Excel copiés d’un mois sur l’autre.'),
       h2('Le plus simple : ne plus la refaire à la main'),
-      p('Un logiciel remplit les mentions, calcule la TVA et numérote à votre place. Vous gagnez du temps, mais surtout, vous n’avez plus à vérifier chaque ligne. Si vous hésitez encore, lisez aussi [à quel moment quitter le tableur](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer).'),
+      p('Un logiciel remplit les mentions, calcule la TVA et numérote à votre place. Il ne vérifie pas pour autant que vos informations sont exactes : ce contrôle reste le vôtre. Si vous hésitez encore, lisez [à quel moment quitter le tableur](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer). Et pour les factures déjà en retard, voyez [comment relancer un impayé](/blog/relancer-un-impaye-sans-facher-le-client-la-methode-en-trois-messages).'),
       block('cta', {
         product: 'core',
         title: 'Factures et devis, sans ressaisie',
@@ -192,6 +232,7 @@ export const samplePosts = [
   },
   {
     key: 'chiffres',
+    author: 'youness',
     category: 'pilotage',
     cover: 'pilotage',
     publishedAt: '2026-10-29T09:00:00.000Z',
@@ -202,20 +243,21 @@ export const samplePosts = [
       'Cinq indicateurs simples à suivre chaque semaine pour piloter une PME : encaissements, devis, impayés, taux de conversion et trésorerie.',
     targetKeyword: 'indicateurs pme',
     body: doc(
-      p('Beaucoup de dirigeants découvrent un problème de trésorerie quand il est déjà là. Pourtant, les signes étaient visibles plusieurs semaines plus tôt. Il suffit de regarder les mêmes chiffres, au même moment, chaque semaine.'),
+      p('On découvre souvent un problème de trésorerie quand il est déjà là. Les signes étaient pourtant visibles plusieurs semaines plus tôt : des devis qui baissent, des factures qui restent ouvertes.'),
+      p('Pour les voir à temps, regardez cinq chiffres, dix minutes, au même moment chaque semaine.'),
       h2('Les cinq chiffres'),
       ol([
-        '**Les encaissements de la semaine.** Pas le chiffre d’affaires facturé : l’argent réellement arrivé.',
+        '**Les encaissements de la semaine.** L’argent réellement arrivé, et non le chiffre d’affaires facturé.',
         '**Les devis envoyés.** Ils annoncent vos ventes des prochaines semaines.',
         '**Les impayés.** Le montant total, et surtout celui qui dépasse 30 jours.',
         '**Le taux de conversion.** Sur dix devis, combien deviennent une vente ?',
         '**La trésorerie disponible.** Combien de semaines de charges pouvez-vous couvrir ?',
       ]),
       h2('Lisez la tendance, pas le chiffre'),
-      p('Un chiffre isolé ne dit presque rien. Ce qui compte, c’est le sens : trois semaines de baisse des devis annoncent un mois difficile, bien avant que le compte en banque ne le montre.'),
+      p('Un chiffre isolé dit peu de choses. Regardez le sens : trois semaines de baisse des devis annoncent souvent un mois difficile, avant que le compte en banque ne le montre.'),
       block('callout', {
         kind: 'tip',
-        text: 'Bloquez dix minutes le lundi à la même heure, et notez les cinq chiffres sur la même feuille. Au bout d’un mois, vous verrez déjà des choses que vous ne voyiez pas.',
+        text: 'Bloquez dix minutes le lundi à la même heure, et notez les cinq chiffres sur la même feuille. Au bout d’un mois, vous pourrez comparer.',
       }),
       h2('Que faire quand un chiffre décroche ?'),
       ul([
@@ -223,6 +265,21 @@ export const samplePosts = [
         'Plus d’impayés : appliquez une [méthode de relance simple](/blog/relancer-un-impaye-sans-facher-le-client-la-methode-en-trois-messages).',
         'Moins de trésorerie : décalez une dépense et demandez des acomptes sur les grosses commandes.',
       ]),
+      p('Ces cinq chiffres ne remplacent pas le travail de votre comptable : ils vous disent quand l’appeler. Et s’il vous faut une heure pour les réunir, regardez d’abord où se trouvent vos données : c’est le sujet de [Tableur ou CRM](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer).'),
+      block('faq', {
+        items: [
+          {
+            id: '293a4b5c6d7e8f90a1b2c3d4',
+            question: 'Faut-il un logiciel pour suivre ces indicateurs ?',
+            answer: 'Pas pour commencer. Une feuille suffit. Un logiciel devient utile quand réunir les chiffres prend plus de temps que les lire.',
+          },
+          {
+            id: '3a4b5c6d7e8f90a1b2c3d4e5',
+            question: 'Pourquoi le lundi matin ?',
+            answer: 'Le jour importe peu. Ce qui compte est de regarder les mêmes chiffres au même moment, pour pouvoir comparer d’une semaine à l’autre.',
+          },
+        ],
+      }),
       block('cta', {
         product: 'bento212',
         title: 'Vos chiffres, sans les chercher',
@@ -233,6 +290,7 @@ export const samplePosts = [
   },
   {
     key: 'tableur',
+    author: 'achraf',
     category: 'clients',
     cover: 'clients',
     featured: true,
@@ -244,9 +302,10 @@ export const samplePosts = [
       'Tableur ou CRM ? Cinq signes concrets qui montrent qu’il est temps de quitter Excel, et comment changer sans tout casser dans votre PME.',
     targetKeyword: 'tableur ou crm',
     body: doc(
-      p('Le tableur a tout pour lui : il est déjà installé, tout le monde sait s’en servir et il ne coûte rien. Pour une entreprise qui démarre, c’est souvent le bon choix. La vraie question n’est donc pas de savoir si Excel est un mauvais outil, mais à quel moment il commence à vous freiner.'),
+      p('Le fichier clients est déjà là, tout le monde sait l’ouvrir, et pour une entreprise qui démarre c’est souvent le bon choix. La question utile est donc : à quel moment commence-t-il à vous freiner ?'),
+      p('La réponse dépend moins du nombre de clients que du nombre de personnes qui travaillent dans le fichier. Cinq signes permettent de le savoir.'),
       h2('Le tableur n’est pas le problème'),
-      p('Tant qu’une seule personne suit quelques dizaines de clients, un fichier bien tenu fait très bien le travail. Les ennuis commencent quand l’entreprise grandit et que le fichier, lui, ne change pas.'),
+      p('Tant qu’une seule personne suit quelques dizaines de clients, un fichier bien tenu fait le travail. Les ennuis commencent quand l’entreprise grandit et que le fichier, lui, ne change pas.'),
       h2('Cinq signes qu’il est temps de changer'),
       ol([
         '**Il existe plusieurs versions du fichier.** « Clients_final_v3 » circule sur WhatsApp, et personne ne sait laquelle est la bonne.',
@@ -260,6 +319,7 @@ export const samplePosts = [
         text: 'Deux de ces signes suffisent pour commencer à regarder ailleurs. À partir de trois, faites le calcul : le temps perdu et les ventes oubliées pèsent souvent plus que le prix d’un logiciel.',
       }),
       h2('Ce qui change vraiment avec un CRM'),
+      p('Un CRM est une base de données partagée. Chaque client y existe une seule fois, toute l’équipe travaille sur la même fiche, et vous décidez qui voit quoi. Un fichier envoyé sur WhatsApp, lui, reste dans le téléphone de chacun, y compris après un départ.'),
       table([
         ['Situation', 'Avec un tableur', 'Avec un CRM'],
         ['Un client appelle', 'Vous cherchez dans plusieurs fichiers', 'Sa fiche et son historique s’affichent'],
@@ -274,12 +334,7 @@ export const samplePosts = [
         '**Gardez Excel un mois.** Les deux outils peuvent cohabiter le temps que l’équipe prenne ses habitudes.',
         '**Montrez le gain tout de suite.** Une relance automatique qui aboutit convainc mieux qu’une formation.',
       ]),
-      block('cta', {
-        product: 'crm',
-        title: 'Essayez avec vos vrais clients',
-        text: 'CRM Bento réunit prospects, devis et factures, et s’adapte aux entreprises marocaines.',
-        buttonLabel: 'Découvrir CRM Bento',
-      }),
+      p('Un CRM ne range pas vos données à votre place : un fichier en désordre donne un CRM en désordre. Si vous ne savez pas par où commencer, prenez [le suivi des impayés](/blog/relancer-un-impaye-sans-facher-le-client-la-methode-en-trois-messages) ou [les cinq chiffres du lundi](/blog/les-cinq-chiffres-a-regarder-chaque-lundi-matin) : ce sont deux besoins simples, et le gain se voit vite.'),
       block('faq', {
         items: [
           {
@@ -294,9 +349,32 @@ export const samplePosts = [
           },
         ],
       }),
+      block('cta', {
+        product: 'crm',
+        title: 'Essayez avec vos vrais clients',
+        text: 'CRM Bento réunit prospects, devis et factures, et s’adapte aux entreprises marocaines.',
+        buttonLabel: 'Découvrir CRM Bento',
+      }),
     ),
   },
 ]
+
+/** Who signs. Achraf: technology and AI. Youness: finance, processes and everything else. Copy from bento212.com.
+ *  No photo yet: the blog shows initials until one is added in the admin. */
+export const sampleAuthors = [
+  {
+    key: 'achraf',
+    name: 'Achraf Ouajid',
+    jobTitle: 'Co-fondateur · Ingénierie & produit',
+    bio: 'Ingénieur logiciel full stack, expert en cybersécurité et en infrastructure cloud. Il a travaillé dans la fintech, la santé numérique et les médias. Dans ce carnet, il écrit sur la technologie et l’IA.',
+  },
+  {
+    key: 'youness',
+    name: 'Youness Nasrallah',
+    jobTitle: 'Co-fondateur · Audit & solutions ERP',
+    bio: 'Plus de 9 ans entre la finance et l’informatique : audit interne, contrôle de gestion, puis analyse métier ERP. Dans ce carnet, il écrit sur la finance, les processus et l’organisation.',
+  },
+] as const
 
 const en = builders('ltr')
 const ar = builders('rtl')
