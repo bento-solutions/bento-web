@@ -2,6 +2,7 @@
  * Loads the launch articles into an empty production blog. Safe to run twice: anything already there
  * is left alone, and nothing is ever deleted.
  *   npm run publish:launch
+ *   LAUNCH_ONLY=tableur,relance npm run publish:launch   only these articles, by `key`
  *
  * Articles marked `hold` go in as drafts waiting for review. The others are published with today's
  * date, oldest first, so the ledger numbers follow the order on the page.
@@ -16,6 +17,15 @@ import { sampleCategories, sampleCovers, samplePosts } from '../seed/content'
 
 const assets = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../seed/assets')
 const context = { disableRevalidate: true }
+
+// With LAUNCH_ONLY, nothing is created for the other articles: no draft, cover or empty category.
+const only = (process.env.LAUNCH_ONLY ?? '').split(',').map((key) => key.trim()).filter(Boolean)
+const unknown = only.filter((key) => !samplePosts.some((post) => post.key === key))
+if (unknown.length) {
+  console.error(`LAUNCH_ONLY names articles that do not exist: ${unknown.join(', ')}`)
+  process.exit(1)
+}
+const posts = samplePosts.filter((post) => !only.length || only.includes(post.key))
 
 const findBySlug = async (payload: Payload, collection: 'posts' | 'authors' | 'categories', slug: string) => {
   const { docs } = await payload.find({
@@ -32,6 +42,7 @@ const findBySlug = async (payload: Payload, collection: 'posts' | 'authors' | 'c
 const covers = async (payload: Payload) => {
   const ids: Record<string, number> = {}
   for (const cover of sampleCovers) {
+    if (!posts.some((post) => post.cover === cover.key)) continue
     const name = cover.file.replace(/\.[a-z0-9]+$/, '')
     const { docs } = await payload.find({ collection: 'media', depth: 0, limit: 1, where: { filename: { like: `${name}.` } } })
     if (docs[0]) {
@@ -67,6 +78,7 @@ const covers = async (payload: Payload) => {
 const categories = async (payload: Payload) => {
   const ids: Record<string, number> = {}
   for (const category of sampleCategories) {
+    if (!posts.some((post) => post.category === category.key)) continue
     const slug = slugify(category.fr)
     const existing = await findBySlug(payload, 'categories', slug)
     if (existing) {
@@ -119,7 +131,7 @@ const run = async () => {
 
   const start = Date.now()
   let index = 0
-  for (const post of samplePosts) {
+  for (const post of posts) {
     index += 1
     const slug = slugify(post.title)
     if (await findBySlug(payload, 'posts', slug)) {
