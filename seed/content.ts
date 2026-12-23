@@ -451,6 +451,232 @@ export const samplePosts = [
       }),
     ),
   },
+  // Four drafts for the SEO plan of 23 December 2026. Written with AI assistance from what bento212.com says about
+  // each offer. They stay drafts (`hold`) until Youness has read them.
+  {
+    key: 'location',
+    author: 'youness',
+    hold: true,
+    reviewNotes:
+      'Brouillon rédigé avec l’aide de l’IA pour le référencement (logiciel location voiture Maroc). Vérifier que chaque fonction citée correspond à Atlas Cars avant publication.',
+    category: 'pilotage',
+    cover: 'contacts',
+    publishedAt: '2027-01-05T09:00:00.000Z',
+    title: 'Logiciel de location de voitures au Maroc : ce qu’il doit gérer',
+    excerpt:
+      'Un cahier et un groupe WhatsApp suffisent pour cinq voitures. Au-delà, les doubles réservations et les vidanges oubliées coûtent plus cher qu’un logiciel.',
+    metaDescription:
+      'Réservations, contrats, état des lieux, flotte, factures : ce qu’un logiciel de location de voitures doit gérer au Maroc, et les questions à poser.',
+    targetKeyword: 'logiciel location voiture maroc',
+    body: doc(
+      p('Dans beaucoup d’agences de location au Maroc, le planning tient dans un cahier, les contrats sont remplis à la main et les demandes arrivent sur trois téléphones. Tant que la flotte reste petite, cela fonctionne. Puis un jour, la même Clio est promise à deux clients pour le même week-end.'),
+      p('Un logiciel de location ne sert pas à faire moderne. Il sert à éviter quelques erreurs qui coûtent cher. Voici ce qu’il doit gérer, dans l’ordre où les problèmes apparaissent.'),
+      h2('1. Le planning de chaque véhicule'),
+      p('C’est la base. Vous devez voir d’un coup d’œil ce qui est loué, réservé ou disponible, véhicule par véhicule, sur la semaine et sur le mois. Un bon planning refuse une réservation qui chevauche une autre. C’est la première chose à tester pendant une démonstration.'),
+      h2('2. Les contrats et l’état des lieux'),
+      p('Le contrat doit sortir en quelques clics, avec les informations du client, du véhicule, des dates et du prix. L’état des lieux au départ et au retour compte autant : un schéma des dommages et le niveau de carburant évitent les discussions au moment de rendre la caution.'),
+      h2('3. La flotte et l’entretien'),
+      p('Immatriculation, kilométrage, vidange, assurance, visite technique : chaque échéance oubliée immobilise une voiture ou expose l’agence. Le logiciel doit vous prévenir avant la date, pas après.'),
+      h2('4. Les factures et les paiements'),
+      p('Une grille de tarifs par durée, des factures numérotées et la liste de ce qui reste à encaisser. Si vous suivez déjà vos chiffres chaque semaine, ajoutez le taux d’utilisation de la flotte à [vos cinq chiffres du lundi matin](/blog/les-cinq-chiffres-a-regarder-chaque-lundi-matin).'),
+      h2('5. Le site web et les demandes'),
+      p('Vos clients veulent voir les voitures, leurs prix et réserver sans attendre une réponse sur WhatsApp. Quand la demande du site arrive directement dans le logiciel, personne ne la ressaisit et personne ne l’oublie. Pour les conversations qui restent sur WhatsApp, [quelques règles simples](/blog/whatsapp-business-garder-le-contact-sans-facher-vos-clients) évitent de fâcher les clients.'),
+      h2('Les questions à poser avant de choisir'),
+      ul([
+        '**Abonnement ou paiement unique ?** Un abonnement mensuel paraît léger, mais il se paie chaque mois pendant des années.',
+        '**Mes données sont-elles reprises ?** Vos fichiers Excel actuels doivent pouvoir entrer dans l’outil.',
+        '**Plusieurs agences ?** Si vous avez des succursales, vérifiez qu’elles tiennent dans le même outil, avec des accès par rôle.',
+        '**Sur quels appareils ?** Un outil qui tourne dans un navigateur marche sur l’ordinateur du bureau comme sur le téléphone du livreur.',
+      ]),
+      p('C’est ce que fait [Atlas Cars, notre logiciel pour agences de location](https://bento212.com/logiciel-location-voiture-maroc) : site web et gestion de l’agence, à partir de 2 900 DH en un seul paiement. Si vous hésitez encore entre un tableur et un vrai outil, [cet article vous aide à trancher](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer).'),
+      block('faq', {
+        items: [
+          {
+            id: '7a1c3e5f7091b2d4f6a8c0e2',
+            question: 'Combien coûte un logiciel de location de voitures au Maroc ?',
+            answer: 'Les prix vont de l’abonnement mensuel par agence au paiement unique. Comparez le coût sur trois ans, mise en place et reprise des données comprises.',
+          },
+          {
+            id: '8b2d4f6a8102c3e5a7b9d1f3',
+            question: 'Faut-il un site web en plus du logiciel ?',
+            answer: 'Pas forcément, mais un site relié au logiciel évite de ressaisir les demandes et montre vos voitures à ceux qui cherchent sur Google.',
+          },
+        ],
+      }),
+      block('cta', {
+        product: 'bento212',
+        title: 'Voir Atlas Cars sur vos propres cas',
+        text: 'Une démonstration gratuite avec vos véhicules et votre façon de travailler.',
+        buttonLabel: 'Demander une démo',
+      }),
+    ),
+  },
+  {
+    key: 'voyage',
+    author: 'youness',
+    hold: true,
+    reviewNotes:
+      'Brouillon rédigé avec l’aide de l’IA pour le référencement (logiciel agence de voyage Maroc). Vérifier que l’offre site web + CRM est décrite comme vous la vendez avant publication.',
+    category: 'marketing',
+    cover: 'contacts',
+    publishedAt: '2027-01-12T09:00:00.000Z',
+    title: 'Agence de voyage : ne plus perdre de demandes sur WhatsApp',
+    excerpt:
+      'Une saison Omra, ce sont des centaines de questions sur WhatsApp. Celles qui restent sans réponse partent chez l’agence d’en face.',
+    metaDescription:
+      'Agence de voyage au Maroc : comment suivre chaque demande WhatsApp jusqu’au devis, avec un site web et un CRM, sans perdre de clients en haute saison.',
+    targetKeyword: 'logiciel agence de voyage maroc',
+    body: doc(
+      p('Dans une agence de voyage, les demandes arrivent partout : WhatsApp, Instagram, le téléphone de l’agence, celui du gérant. En haute saison, une question sur le prix d’un forfait Omra peut rester sans réponse deux jours. Le client, lui, a déjà écrit à trois autres agences.'),
+      p('Le problème n’est pas le nombre de messages. C’est qu’aucune liste ne dit qui a demandé quoi, qui a répondu et ce qui reste à faire.'),
+      h2('Une demande, une fiche'),
+      p('Chaque demande doit devenir une fiche : le nom, le téléphone, le voyage qui l’intéresse, les dates, le nombre de personnes et d’où vient le contact. Tant que cette fiche n’existe pas, la demande vit dans un téléphone et disparaît avec la conversation.'),
+      h2('Une personne responsable de chaque client'),
+      p('Quand deux conseillers répondent au même numéro, le client répète sa demande et reçoit parfois deux prix différents. Attribuez chaque fiche à une personne. C’est la même règle que dans [notre article sur WhatsApp Business](/blog/whatsapp-business-garder-le-contact-sans-facher-vos-clients).'),
+      h2('Des étapes claires jusqu’à la réservation'),
+      ol([
+        'Nouvelle demande : la personne a posé une question.',
+        'Devis envoyé : elle a un prix écrit, avec ce qui est compris.',
+        'Acompte reçu : la place est réservée.',
+        'Voyage confirmé : il reste les documents et le départ.',
+      ]),
+      p('Avec ces quatre étapes, vous voyez chaque matin les devis qui attendent une réponse. Une relance polie, au bon moment, rapporte plus qu’une nouvelle publicité. [La méthode en trois messages](/blog/relancer-un-impaye-sans-facher-le-client-la-methode-en-trois-messages) marche aussi pour un devis resté sans suite.'),
+      h2('Un site qui travaille pendant que vous dormez'),
+      p('Un site qui présente vos circuits, vos séjours et vos forfaits avec leur programme et leur prix répond déjà à la moitié des questions. Si chaque formulaire du site arrive dans le même outil que WhatsApp, rien ne se perd entre les deux.'),
+      p('C’est l’offre que nous proposons aux agences : [un site web et un CRM pour agence de voyage](https://bento212.com/logiciel-agence-de-voyage-maroc), pour 2 900 DH en un seul paiement, sans abonnement.'),
+      block('faq', {
+        items: [
+          {
+            id: '9c3e5a7b9213d4f6b8c0e2a4',
+            question: 'Un tableur suffit-il pour suivre les demandes ?',
+            answer: 'Pour une personne et quelques demandes par jour, oui. Dès que plusieurs conseillers répondent, un outil partagé évite les doublons et les oublis.',
+          },
+          {
+            id: 'ad4f6b8c0324e5a7c9d1f3b5',
+            question: 'Faut-il quitter WhatsApp ?',
+            answer: 'Non. Vos clients y sont. Il faut seulement que chaque conversation soit reliée à une fiche et à une personne de l’équipe.',
+          },
+        ],
+      }),
+      block('cta', {
+        product: 'crm',
+        title: 'Chaque demande suivie jusqu’au devis',
+        text: 'Vos conversations WhatsApp, vos clients et vos devis au même endroit.',
+        buttonLabel: 'Découvrir CRM Bento',
+      }),
+    ),
+  },
+  {
+    key: 'procedures',
+    author: 'youness',
+    hold: true,
+    reviewNotes:
+      'Brouillon rédigé avec l’aide de l’IA pour le référencement (manuel de procédures, ISO 9001). Aucune affirmation sur la norme ne doit être publiée sans vérification.',
+    category: 'pilotage',
+    cover: 'pilotage',
+    publishedAt: '2027-01-19T09:00:00.000Z',
+    title: 'Manuel de procédures : par où commencer dans une PME',
+    excerpt:
+      'Quand une seule personne sait comment on facture, l’entreprise s’arrête le jour où elle est absente. Un manuel de procédures règle ce risque.',
+    metaDescription:
+      'Manuel de procédures pour PME au Maroc : à quoi il sert, quels processus écrire en premier, comment le garder à jour et le lien avec une démarche ISO 9001.',
+    targetKeyword: 'manuel de procédures pme',
+    body: doc(
+      p('Dans beaucoup de PME, chaque tâche importante dépend d’une personne. Elle sait comment on prépare une facture, qui valide une remise, où se trouve le dernier tarif. Le jour où elle est en congé, tout ralentit. Le jour où elle part, tout recommence.'),
+      p('Un manuel de procédures écrit ces façons de faire. Il ne sert pas à faire joli pour un auditeur. Il sert à ce que le travail se fasse de la même façon, par n’importe qui de l’équipe.'),
+      h2('Commencez par trois processus'),
+      p('Inutile de tout écrire d’un coup. Choisissez les trois processus où une erreur coûte le plus cher. Dans la plupart des PME, ce sont :'),
+      ol([
+        '**De la commande à la facture :** qui saisit, qui vérifie, qui envoie.',
+        '**Les achats :** qui peut commander, jusqu’à quel montant, avec quelle validation.',
+        '**L’encaissement :** comment on suit ce qui est dû et qui relance.',
+      ]),
+      h2('Une procédure tient sur une page'),
+      p('Pour chaque processus, notez le déclencheur, les étapes dans l’ordre, la personne responsable de chaque étape et le document produit. Si la page déborde, le processus est probablement trop compliqué : c’est déjà une information utile.'),
+      h2('Faites-la écrire par ceux qui font le travail'),
+      p('La personne qui facture tous les jours sait où sont les pièges. Faites-lui décrire ce qu’elle fait, puis relisez ensemble. Une procédure écrite dans un bureau, loin du terrain, reste dans un classeur.'),
+      h2('Le lien avec l’ISO 9001'),
+      p('Une certification qualité comme l’ISO 9001 demande de montrer comment l’entreprise maîtrise ses processus. Un manuel tenu à jour est une bonne base de départ. Le reste dépend du certificateur et de votre secteur.'),
+      h2('Gardez-le vivant'),
+      p('Une procédure qui ne bouge jamais est une procédure que personne ne lit. Revoyez-la quand un outil change, quand une erreur se répète ou une fois par an. Les chiffres qui montrent qu’un processus dérape sont souvent [ceux que vous regardez le lundi matin](/blog/les-cinq-chiffres-a-regarder-chaque-lundi-matin). Et quand le processus est clair, la question de l’outil devient plus simple : [tableur ou CRM](/blog/tableur-ou-crm-a-quel-moment-faut-il-changer).'),
+      p('Notre [audit interne](https://bento212.com/audit) commence par cette étape : on observe comment vous travaillez, puis on écrit ou on met à jour le manuel de procédures avec vos équipes.'),
+      block('faq', {
+        items: [
+          {
+            id: 'be5a7c9d1435f6b8d0e2a4c6',
+            question: 'Combien de temps faut-il pour écrire un manuel de procédures ?',
+            answer: 'Cela dépend du nombre de processus. Trois processus bien choisis s’écrivent en quelques semaines, en travaillant avec les équipes concernées.',
+          },
+          {
+            id: 'cf6b8d0e2546a7c9e1f3b5d7',
+            question: 'Un manuel de procédures suffit-il pour être certifié ISO 9001 ?',
+            answer: 'Non. C’est une base utile, mais la certification porte sur tout le système de management de la qualité et se décide avec un organisme certificateur.',
+          },
+        ],
+      }),
+      block('cta', {
+        product: 'bento212',
+        title: 'Commencer par un diagnostic',
+        text: 'On regarde comment votre entreprise fonctionne vraiment. Le diagnostic est gratuit.',
+        buttonLabel: 'Demander un diagnostic',
+      }),
+    ),
+  },
+  {
+    key: 'erpmesure',
+    author: 'achraf',
+    hold: true,
+    reviewNotes:
+      'Brouillon rédigé avec l’aide de l’IA pour le référencement (ERP sur mesure Maroc). Relire les comparaisons avec Odoo avant publication.',
+    category: 'pilotage',
+    cover: 'odoo',
+    publishedAt: '2027-01-26T09:00:00.000Z',
+    title: 'ERP sur mesure ou Odoo : comment choisir pour une PME marocaine',
+    excerpt:
+      'Odoo couvre beaucoup de métiers. Un ERP sur mesure couvre le vôtre. Le bon choix dépend de ce qui rend votre entreprise différente.',
+    metaDescription:
+      'ERP sur mesure ou Odoo pour une PME au Maroc : coût, délai, maintenance, données. Les critères pour choisir, et quand un mélange des deux a du sens.',
+    targetKeyword: 'erp sur mesure maroc',
+    body: doc(
+      p('Une PME qui sort des tableurs se pose vite la question : prendre un ERP connu comme Odoo, ou faire développer un outil à sa mesure ? Les deux marchent. Ils ne répondent pas au même besoin.'),
+      h2('Ce que fait bien un ERP standard'),
+      p('Odoo et ses équivalents couvrent les besoins communs à la plupart des entreprises : ventes, achats, stock, facturation. Ils sont déjà construits, testés par des milliers d’utilisateurs, et se mettent en place plus vite. [Le choix entre Community et Enterprise](/blog/odoo-community-ou-enterprise-ce-que-ca-change-au-maroc) compte autant que le choix d’Odoo lui-même.'),
+      h2('Quand le sur mesure a du sens'),
+      p('Un ERP sur mesure se justifie quand votre métier demande des écrans qu’aucun module ne couvre : un calcul de prix propre à votre activité, un suivi de chantier, un circuit de validation particulier. Si vous passez votre temps à contourner l’outil standard, c’est un signe.'),
+      h2('Les critères pour trancher'),
+      table([
+        ['Critère', 'ERP standard', 'ERP sur mesure'],
+        ['Délai', 'Plus court', 'Plus long'],
+        ['Coût de départ', 'Licences et mise en place', 'Développement'],
+        ['Adaptation au métier', 'Par paramétrage et modules', 'Complète'],
+        ['Maintenance', 'Assurée par l’éditeur', 'À prévoir avec le développeur'],
+      ]),
+      h2('Le mélange des deux'),
+      p('Souvent, la bonne réponse combine les deux : un ERP standard pour la comptabilité et le stock, et un petit outil sur mesure pour ce qui vous distingue. Encore faut-il que les deux se parlent. Avant de décider, regardez les chiffres qui comptent vraiment pour vous : [les cinq chiffres du lundi matin](/blog/les-cinq-chiffres-a-regarder-chaque-lundi-matin) sont un bon point de départ.'),
+      h2('Commencez par comprendre comment vous travaillez'),
+      p('Le choix de l’outil vient après. Si personne n’a écrit comment circulent une commande, une facture et un paiement, aucun ERP ne réglera le problème. Nous proposons les deux approches, [l’ERP sur mesure](https://bento212.com/erp-sur-mesure-maroc) et [l’intégration d’Odoo](https://bento212.com/integrateur-odoo-maroc), et nous commençons toujours par un diagnostic.'),
+      block('faq', {
+        items: [
+          {
+            id: 'd07c9e1f3657b8d0f2a4c6e8',
+            question: 'Un ERP sur mesure coûte-t-il plus cher qu’Odoo ?',
+            answer: 'Au départ, souvent oui. Sur plusieurs années, il faut comparer avec les licences par utilisateur, les modules ajoutés et la maintenance de chaque solution.',
+          },
+          {
+            id: 'e18d0f2a4768c9e1a3b5d7f9',
+            question: 'Peut-on passer d’Odoo à un ERP sur mesure plus tard ?',
+            answer: 'Oui. Les listes de clients, d’articles et de factures s’exportent. Les réglages propres à Odoo, eux, sont à refaire dans le nouvel outil.',
+          },
+        ],
+      }),
+      block('cta', {
+        product: 'core',
+        title: 'Voir aussi notre ERP',
+        text: 'Facturation, comptabilité, ventes et paie, avec une équipe à Casablanca qui développe l’outil.',
+        buttonLabel: 'Découvrir BentoCore ERP',
+      }),
+    ),
+  },
 ]
 
 /** Who signs. Achraf: technology and AI. Youness: finance, processes and everything else. Copy from bento212.com.
