@@ -121,7 +121,7 @@ const run = async () => {
       data: {
         _status: 'published',
         title: post.title,
-        slug: slugify(post.title),
+        slug: 'slug' in post && post.slug ? post.slug : slugify(post.title),
         excerpt: post.excerpt,
         hero: covers[post.cover],
         body: post.body as never,
@@ -130,7 +130,7 @@ const run = async () => {
         publishedAt: post.publishedAt,
         featured: 'featured' in post ? post.featured : false,
         targetKeyword: post.targetKeyword,
-        meta: { title: post.title, description: post.metaDescription },
+        meta: { title: 'metaTitle' in post && post.metaTitle ? post.metaTitle : post.title, description: post.metaDescription },
       } as never,
     })
     ids[post.key] = created.id

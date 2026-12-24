@@ -27,6 +27,8 @@ if (unknown.length) {
   process.exit(1)
 }
 const posts = samplePosts.filter((post) => !only.length || only.includes(post.key))
+// An article's address: its own `slug` when it sets one, else made from its title.
+const slugOf = (post: (typeof samplePosts)[number]) => ('slug' in post && post.slug ? post.slug : slugify(post.title))
 
 const findBySlug = async (payload: Payload, collection: 'posts' | 'authors' | 'categories', slug: string) => {
   const { docs } = await payload.find({
@@ -131,7 +133,7 @@ const bylines = async (payload: Payload) => {
 const refresh = async (payload: Payload, id: number, post: (typeof samplePosts)[number], authorId: number) => {
   const { totalDocs } = await payload.countVersions({ collection: 'posts', where: { parent: { equals: id } } })
   if (totalDocs > 1) {
-    payload.logger.warn(`Edited since launch, left alone: ${slugify(post.title)}`)
+    payload.logger.warn(`Edited since launch, left alone: ${slugOf(post)}`)
     return
   }
   await payload.update({
@@ -141,7 +143,7 @@ const refresh = async (payload: Payload, id: number, post: (typeof samplePosts)[
     context,
     data: { body: post.body, excerpt: post.excerpt, authors: [authorId], _status: 'published' } as never,
   })
-  payload.logger.info(`Updated: ${slugify(post.title)}`)
+  payload.logger.info(`Updated: ${slugOf(post)}`)
 }
 
 const run = async () => {
@@ -154,7 +156,7 @@ const run = async () => {
   let index = 0
   for (const post of posts) {
     index += 1
-    const slug = slugify(post.title)
+    const slug = slugOf(post)
     const existing = await findBySlug(payload, 'posts', slug)
     if (existing) {
       if (process.env.LAUNCH_UPDATE === '1') await refresh(payload, existing.id as number, post, authorIds[post.author])
@@ -182,7 +184,7 @@ const run = async () => {
         publishedAt: hold ? undefined : new Date(start + index * 1000).toISOString(),
         featured: 'featured' in post ? post.featured : false,
         targetKeyword: post.targetKeyword,
-        meta: { title: post.title, description: post.metaDescription },
+        meta: { title: 'metaTitle' in post && post.metaTitle ? post.metaTitle : post.title, description: post.metaDescription },
       } as never,
     })
     payload.logger.info(`${hold ? 'In review' : 'Published'}: ${slug}`)

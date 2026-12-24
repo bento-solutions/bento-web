@@ -15,7 +15,8 @@ const collect = (node: unknown, found: Node[] = []): Node[] => {
   return found
 }
 
-const live = new Set(samplePosts.filter((post) => !('hold' in post) && post.key !== 'cabinet').map((post) => `/blog/${slugify(post.title)}`))
+const slugOf = (post: (typeof samplePosts)[number]) => ('slug' in post && post.slug ? post.slug : slugify(post.title))
+const live = new Set(samplePosts.filter((post) => !('hold' in post) && post.key !== 'cabinet').map((post) => `/blog/${slugOf(post)}`))
 
 describe.each(samplePosts.map((post) => [post.key, post] as const))('editorial voice: %s', (key, post) => {
   const nodes = collect(post.body)
@@ -34,7 +35,7 @@ describe.each(samplePosts.map((post) => [post.key, post] as const))('editorial v
     for (const url of urls) if (!articles.includes(url)) expect(url).toMatch(/^https:\/\//)
     for (const url of articles) {
       expect(live).toContain(url)
-      expect(url).not.toBe(`/blog/${slugify(post.title)}`)
+      expect(url).not.toBe(`/blog/${slugOf(post)}`)
     }
   })
 
